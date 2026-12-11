@@ -1,0 +1,18 @@
+{
+  "source": "agml-sunflower",
+  "attribution": "Project AgML: sunflower disease classification (CC BY 4.0)",
+  "classes": {
+    "Gray_mold": {
+      "diagnosisCode": "grey_mould",
+      "cropCode": "sunflower"
+    },
+    "Downy_mildew": {
+      "diagnosisCode": "sunflower_downy_mildew",
+      "cropCode": "sunflower"
+    },
+    "Fresh_leaf": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "sunflower"
+    }
+  }
+}

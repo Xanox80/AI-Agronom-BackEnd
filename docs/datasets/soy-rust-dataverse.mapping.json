@@ -1,0 +1,10 @@
+{
+  "source": "soy-rust-dataverse",
+  "attribution": "Asian soybean rust leaflets, Harvard Dataverse doi:10.7910/DVN/1FYAGO (CC0)",
+  "classes": {
+    "Rust": {
+      "diagnosisCode": "soybean_rust",
+      "cropCode": "soybean"
+    }
+  }
+}

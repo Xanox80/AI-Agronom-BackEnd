@@ -1,0 +1,22 @@
+{
+  "source": "asdid-soybean-more",
+  "attribution": "Zenodo: Auburn Soybean Disease Image Dataset 7304859 (CC0)",
+  "classes": {
+    "unused_cercospora_leaf_blight": {
+      "diagnosisCode": "cercospora_blight_soybean",
+      "cropCode": "soybean"
+    },
+    "cercospora_leaf_blight": {
+      "diagnosisCode": "cercospora_blight_soybean",
+      "cropCode": "soybean"
+    },
+    "frogeye": {
+      "diagnosisCode": "frogeye_leaf_spot_soybean",
+      "cropCode": "soybean"
+    },
+    "potassium_deficiency": {
+      "diagnosisCode": "potassium_deficiency",
+      "cropCode": "soybean"
+    }
+  }
+}

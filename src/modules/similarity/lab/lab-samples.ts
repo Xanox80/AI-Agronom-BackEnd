@@ -1,6 +1,6 @@
 import { join } from 'path';
 import { SourcedVector } from '../classifier/source-balance';
-import { ClassMapping } from '../indexing/class-mapping';
+import { ClassMapping, cropCodesOf } from '../indexing/class-mapping';
 import { splitOf } from './dataset-split';
 import { CachedPhoto } from './embedding-cache';
 import { TestPhoto } from './lab-evaluation';
@@ -17,7 +17,9 @@ export function splitSamples(photos: CachedPhoto[], mapping: ClassMapping, folde
     const mapped = mapping.classes[photo.label];
     if (!mapped) return;
     if (splitOf(photo.path, testFraction) === 'test') {
-      samples.test.push({ vector: photo.vector, label: mapped.diagnosisCode, source: mapping.source, file: join(folder, photo.path) });
+      samples.test.push({
+        vector: photo.vector, label: mapped.diagnosisCode, source: mapping.source, file: join(folder, photo.path), crops: cropCodesOf(mapped),
+      });
     } else {
       samples.train.push({ vector: photo.vector, label: mapped.diagnosisCode, source: mapping.source });
     }

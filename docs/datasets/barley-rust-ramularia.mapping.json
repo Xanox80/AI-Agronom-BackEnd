@@ -1,0 +1,14 @@
+{
+  "source": "barley-rust-ramularia",
+  "attribution": "Martello, Genze, Grimm 2026, Mendeley 4ny92p2r8f via Project AgML (CC BY 4.0)",
+  "classes": {
+    "brown_rust": {
+      "diagnosisCode": "leaf_rust_barley",
+      "cropCode": "barley"
+    },
+    "ramularia": {
+      "diagnosisCode": "ramularia_barley",
+      "cropCode": "barley"
+    }
+  }
+}

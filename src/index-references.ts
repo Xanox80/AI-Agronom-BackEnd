@@ -6,7 +6,7 @@ import { ConfigModule } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import configuration from './config/configuration';
 import { SEED_DIAGNOSES } from './modules/catalog/seed/seed-diagnoses';
-import { ClassMapping, readClassMapping } from './modules/similarity/indexing/class-mapping';
+import { ClassMapping, cropCodesOf, readClassMapping } from './modules/similarity/indexing/class-mapping';
 import { DatasetImage, capPerLabel, countByLabel, scanDataset } from './modules/similarity/indexing/dataset-scanner';
 import { ReferenceIndexer } from './modules/similarity/indexing/reference-indexer';
 import { SIMILARITY_CONFIG, SimilarityConfig } from './modules/similarity/similarity.config';
@@ -49,9 +49,13 @@ function reportMapping(images: DatasetImage[], mapping: ClassMapping): void {
   const crops = new Set(SEED_DIAGNOSES.flatMap((d) => d.cropCodes));
   for (const [label, count] of countByLabel(images)) {
     const mapped = mapping.classes[label];
-    logger.log(mapped ? `  + ${label} (${count}) -> ${mapped.diagnosisCode} / ${mapped.cropCode}` : `  - ${label} (${count}) not in mapping, skipped`);
-    if (mapped && !codes.has(mapped.diagnosisCode)) logger.warn(`    diagnosisCode ${mapped.diagnosisCode} is not in the seed catalogue`);
-    if (mapped && !crops.has(mapped.cropCode)) logger.warn(`    cropCode ${mapped.cropCode} is not a known crop`);
+    if (!mapped) {
+      logger.log(`  - ${label} (${count}) not in mapping, skipped`);
+      continue;
+    }
+    logger.log(`  + ${label} (${count}) -> ${mapped.diagnosisCode} / ${cropCodesOf(mapped).join(', ')}`);
+    if (!codes.has(mapped.diagnosisCode)) logger.warn(`    diagnosisCode ${mapped.diagnosisCode} is not in the seed catalogue`);
+    cropCodesOf(mapped).filter((crop) => !crops.has(crop)).forEach((crop) => logger.warn(`    cropCode ${crop} is not a known crop`));
   }
 }
 

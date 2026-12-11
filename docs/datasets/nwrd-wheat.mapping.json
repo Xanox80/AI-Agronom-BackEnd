@@ -1,0 +1,10 @@
+{
+  "source": "nwrd-wheat",
+  "attribution": "NUST Wheat Rust Disease dataset (NWRD), Zenodo 21672928 (CC BY 4.0)",
+  "classes": {
+    "StripeRust": {
+      "diagnosisCode": "wheat_yellow_rust",
+      "cropCode": "wheat_winter"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "zenodo-wheat-pm",
+  "attribution": "Wheat Powdery Mildew Image Dataset, Zenodo 13137587 (CC BY 4.0)",
+  "classes": {
+    "PowderyMildew": {
+      "diagnosisCode": "powdery_mildew_wheat",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    }
+  }
+}

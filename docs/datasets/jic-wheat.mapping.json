@@ -16,7 +16,10 @@
     },
     "Mildew": {
       "diagnosisCode": "powdery_mildew_wheat",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "Healthy": {
       "diagnosisCode": "healthy_plant",

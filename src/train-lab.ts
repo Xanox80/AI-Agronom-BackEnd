@@ -15,7 +15,7 @@ import { scanDataset } from './modules/similarity/indexing/dataset-scanner';
 import { CurvePoint } from './modules/similarity/lab/lab-charts';
 import { DatasetEmbedder } from './modules/similarity/lab/dataset-embedder';
 import { EmbeddingCache, embedderSlug } from './modules/similarity/lab/embedding-cache';
-import { evaluate, quickAccuracy, TestPhoto } from './modules/similarity/lab/lab-evaluation';
+import { evaluate, evaluateWithinCrops, quickAccuracy, TestPhoto } from './modules/similarity/lab/lab-evaluation';
 import { LabExperiment, readLabExperiment } from './modules/similarity/lab/lab-experiment';
 import { renderLabReport } from './modules/similarity/lab/lab-report';
 import { countByCode, LabSamples, splitSamples } from './modules/similarity/lab/lab-samples';
@@ -26,6 +26,8 @@ import { SimilarityModule } from './modules/similarity/similarity.module';
 const USAGE = 'npm run lab -- --experiment <recipe.json> [--save-classifier]';
 const CURVE_POINTS = 30;
 const MISTAKES_SHOWN = 24;
+/** Drop of held-out accuracy below its best that counts as overfitting rather than noise. */
+const OVERFIT_DROP = 0.005;
 const logger = new Logger('Lab');
 
 @Module({ imports: [ConfigModule.forRoot({ isGlobal: true, load: [configuration] }), SimilarityModule] })
@@ -72,13 +74,44 @@ async function train(experiment: LabExperiment, config: SimilarityConfig, sample
     testAccuracy.push({ epoch: progress.epoch, value: accuracy });
     logger.log(`epoch ${progress.epoch}/${experiment.training.epochs}: loss ${progress.loss.toFixed(4)}, test accuracy ${(accuracy * 100).toFixed(1)}%`);
   });
+  logOverfitting(testAccuracy);
   return { model, loss, testAccuracy };
+}
+
+/** Held-out accuracy that peaks and then falls means the probe started memorising: train fewer epochs. */
+function logOverfitting(testAccuracy: CurvePoint[]): void {
+  if (!testAccuracy.length) return;
+  const best = testAccuracy.reduce((top, point) => (point.value > top.value ? point : top));
+  const last = testAccuracy[testAccuracy.length - 1];
+  const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
+  logger.log(`Best test accuracy ${percent(best.value)} at epoch ${best.epoch}; final ${percent(last.value)} at epoch ${last.epoch}`);
+  if (best.value - last.value > OVERFIT_DROP) {
+    logger.warn(`Test accuracy fell ${percent(best.value - last.value)} after epoch ${best.epoch}: overfitting, set "epochs" to about ${best.epoch}`);
+  }
+}
+
+/** Diagnoses the app can offer per crop: recognition never ranks another crop's diagnoses. */
+function codesByCrop(): Map<string, Set<string>> {
+  const byCrop = new Map<string, Set<string>>();
+  SEED_DIAGNOSES.forEach((d) => d.cropCodes.forEach((crop) => byCrop.set(crop, (byCrop.get(crop) ?? new Set()).add(d.code))));
+  return byCrop;
+}
+
+function logWithinCropAccuracy(model: SoftmaxModel, test: TestPhoto[]): void {
+  for (const score of evaluateWithinCrops(model, test, codesByCrop())) {
+    const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
+    logger.log(`Within ${score.crop}: accuracy ${percent(score.accuracy)}, top-3 ${percent(score.top3Accuracy)} on ${score.total} photos`);
+  }
 }
 
 /** The production probe is fitted on every photo, test ones included: the report already measured the recipe. */
 async function saveClassifier(experiment: LabExperiment, config: SimilarityConfig, samples: LabSamples, accuracy: number): Promise<void> {
   const everything = [...samples.train, ...samples.test.map(({ vector, label, source }) => ({ vector, label, source }))];
-  const model: SoftmaxModel = await trainSoftmaxInBackground(balanceSources(everything, config.trainMaxSampleWeight), experiment.training);
+  logger.log(`Fitting the production classifier on all ${everything.length} photos`);
+  const every = Math.max(1, Math.round(experiment.training.epochs / CURVE_POINTS));
+  const model: SoftmaxModel = await trainSoftmaxInBackground(balanceSources(everything, config.trainMaxSampleWeight), experiment.training, (progress) => {
+    if (progress.epoch % every === 0) logger.log(`final fit epoch ${progress.epoch}/${experiment.training.epochs}: loss ${progress.loss.toFixed(4)}`);
+  });
   const file: ClassifierFile = {
     embedderModel: experiment.embedder.model, embedderDtype: experiment.embedder.dtype, trainedAt: new Date().toISOString(),
     sampleCounts: countByCode(everything), validationAccuracy: accuracy, model,
@@ -118,6 +151,7 @@ async function runLab(): Promise<void> {
   }));
   logger.log(`Accuracy ${(evaluation.accuracy * 100).toFixed(1)}%, top-3 ${(evaluation.top3Accuracy * 100).toFixed(1)}%, macro F1 ${evaluation.macroF1.toFixed(3)}`);
   logger.log(`Report: ${reportFile}`);
+  logWithinCropAccuracy(model, samples.test);
   if (values['save-classifier']) await saveClassifier(experiment, config, samples, evaluation.accuracy);
 }
 

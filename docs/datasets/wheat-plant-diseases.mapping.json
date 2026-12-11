@@ -16,15 +16,24 @@
     },
     "Mildew": {
       "diagnosisCode": "powdery_mildew_wheat",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "Fusarium Head Blight": {
       "diagnosisCode": "fusarium_head_blight",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "Aphid": {
       "diagnosisCode": "cereal_aphids",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "Healthy": {
       "diagnosisCode": "healthy_plant",
@@ -32,11 +41,17 @@
     },
     "aphid_test": {
       "diagnosisCode": "cereal_aphids",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "aphid_valid": {
       "diagnosisCode": "cereal_aphids",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "brown_rust_test": {
       "diagnosisCode": "wheat_leaf_rust",
@@ -48,11 +63,17 @@
     },
     "fusarium_head_blight_test": {
       "diagnosisCode": "fusarium_head_blight",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "fusarium_head_blight_valid": {
       "diagnosisCode": "fusarium_head_blight",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "healthy_test": {
       "diagnosisCode": "healthy_plant",
@@ -64,11 +85,17 @@
     },
     "mildew_test": {
       "diagnosisCode": "powdery_mildew_wheat",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "mildew_valid": {
       "diagnosisCode": "powdery_mildew_wheat",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "septoria_test": {
       "diagnosisCode": "septoria_leaf_blotch",

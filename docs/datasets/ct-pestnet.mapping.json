@@ -1,0 +1,144 @@
+{
+  "source": "ct-pestnet",
+  "attribution": "IP102 / CT-PestNet via Project AgML (CC BY 4.0)",
+  "classes": {
+    "wireworm": {
+      "diagnosisCode": "wireworm",
+      "cropCode": [
+        "wheat_winter",
+        "barley",
+        "maize",
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "grub": {
+      "diagnosisCode": "white_grubs",
+      "cropCode": [
+        "wheat_winter",
+        "barley",
+        "maize",
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "mole_cricket": {
+      "diagnosisCode": "mole_cricket",
+      "cropCode": [
+        "maize",
+        "sunflower",
+        "soybean"
+      ]
+    },
+    "wheat_phloeothrips": {
+      "diagnosisCode": "wheat_thrips",
+      "cropCode": "wheat_winter"
+    },
+    "wheat_sawfly": {
+      "diagnosisCode": "wheat_stem_sawfly",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "wheat_blossom_midge": {
+      "diagnosisCode": "wheat_blossom_midge",
+      "cropCode": "wheat_winter"
+    },
+    "beet_army_worm": {
+      "diagnosisCode": "beet_armyworm",
+      "cropCode": [
+        "sunflower",
+        "soybean",
+        "maize"
+      ]
+    },
+    "cabbage_army_worm": {
+      "diagnosisCode": "cabbage_moth",
+      "cropCode": [
+        "rapeseed",
+        "sunflower"
+      ]
+    },
+    "black_cutworm": {
+      "diagnosisCode": "cutworm",
+      "cropCode": [
+        "wheat_winter",
+        "barley",
+        "maize",
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "large_cutworm": {
+      "diagnosisCode": "cutworm",
+      "cropCode": [
+        "wheat_winter",
+        "barley",
+        "maize",
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "yellow_cutworm": {
+      "diagnosisCode": "cutworm",
+      "cropCode": [
+        "wheat_winter",
+        "barley",
+        "maize",
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "red_spider": {
+      "diagnosisCode": "spider_mite",
+      "cropCode": [
+        "soybean",
+        "sunflower",
+        "maize"
+      ]
+    },
+    "corn_borer": {
+      "diagnosisCode": "european_corn_borer",
+      "cropCode": "maize"
+    },
+    "meadow_moth": {
+      "diagnosisCode": "meadow_moth",
+      "cropCode": [
+        "sunflower",
+        "soybean",
+        "maize"
+      ]
+    },
+    "english_grain_aphid": {
+      "diagnosisCode": "cereal_aphids",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "bird_cherry_oat_aphid": {
+      "diagnosisCode": "cereal_aphids",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "green_bug": {
+      "diagnosisCode": "cereal_aphids",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "flea_beetle": {
+      "diagnosisCode": "crucifer_flea_beetles",
+      "cropCode": "rapeseed"
+    }
+  }
+}

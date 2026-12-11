@@ -4,7 +4,10 @@
   "classes": {
     "Oulema_melanopus": {
       "diagnosisCode": "cereal_leaf_beetle",
-      "cropCode": "wheat_winter"
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
     },
     "Ostrinia_nubilalis": {
       "diagnosisCode": "european_corn_borer",

@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
-import { FindOptionsWhere, In, LessThanOrEqual, Like, MoreThanOrEqual, Repository } from 'typeorm';
+import { FindOptionsWhere, In, LessThanOrEqual, MoreThanOrEqual, Repository } from 'typeorm';
 import { AppConfig } from '../../config/app-config';
 import {
   ActiveSubstanceEntity, BbchStageEntity, CatalogDiagnosisEntity, CropEntity, ProductActiveSubstanceEntity, ProductEntity,
@@ -42,14 +42,14 @@ export class CatalogService {
   }
 
   async listDiagnoses(query: DiagnosisQueryDto = {}): Promise<CatalogDiagnosisDto[]> {
-    const text = query.q ? `%${query.q}%` : undefined;
     const where: FindOptionsWhere<CatalogDiagnosisEntity> = query.category ? { problemCategory: query.category } : {};
-    const rows = await this.diagnoses.find({
-      where: text ? [{ ...where, nameUk: Like(text) }, { ...where, nameEn: Like(text) }, { ...where, code: Like(text) }] : where,
-      relations: { crops: true }, order: { code: 'ASC' },
-    });
-    // shortcut: crop filter runs in memory because the directory is tens of rows; push into SQL if it grows
-    return rows.filter((d) => !query.cropId || d.crops.some((c) => c.id === query.cropId)).map(toDiagnosisDto);
+    const rows = await this.diagnoses.find({ where, relations: { crops: true }, order: { code: 'ASC' } });
+    // shortcut: crop and text filters run in memory because the directory is tens of rows; SQLite LIKE also folds only ASCII case
+    const text = query.q?.toLocaleLowerCase();
+    return rows
+      .filter((d) => !query.cropId || d.crops.some((c) => c.id === query.cropId))
+      .filter((d) => !text || [d.nameUk, d.nameEn, d.code].some((value) => value.toLocaleLowerCase().includes(text)))
+      .map(toDiagnosisDto);
   }
 
   async getDiagnosisByCode(code: string): Promise<CatalogDiagnosisDto | null> {

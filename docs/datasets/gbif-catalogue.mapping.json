@@ -1,0 +1,235 @@
+{
+  "source": "gbif-catalogue",
+  "attribution": "iNaturalist via GBIF (CC0 / CC BY, see credits.csv)",
+  "classes": {
+    "Mycosarcoma_maydis": {
+      "diagnosisCode": "common_smut_maize",
+      "cropCode": "maize"
+    },
+    "Helicoverpa_armigera": {
+      "diagnosisCode": "cotton_bollworm",
+      "cropCode": [
+        "maize",
+        "sunflower",
+        "soybean"
+      ]
+    },
+    "Agrotis_segetum": {
+      "diagnosisCode": "cutworm",
+      "cropCode": [
+        "wheat_winter",
+        "barley",
+        "maize",
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "Claviceps_purpurea": {
+      "diagnosisCode": "ergot",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "Eurygaster_integriceps": {
+      "diagnosisCode": "sunn_pest",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "Eurygaster_maura": {
+      "diagnosisCode": "sunn_pest",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "Zabrus_tenebrioides": {
+      "diagnosisCode": "zabrus_ground_beetle",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "Anisoplia_austriaca": {
+      "diagnosisCode": "grain_chafer",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "Puccinia_helianthi": {
+      "diagnosisCode": "sunflower_rust",
+      "cropCode": "sunflower"
+    },
+    "Botrytis_cinerea": {
+      "diagnosisCode": "grey_mould",
+      "cropCode": [
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "Orobanche_cumana": {
+      "diagnosisCode": "broomrape",
+      "cropCode": "sunflower"
+    },
+    "Phelipanche_ramosa": {
+      "diagnosisCode": "broomrape",
+      "cropCode": "sunflower"
+    },
+    "Orobanche": {
+      "diagnosisCode": "broomrape",
+      "cropCode": "sunflower"
+    },
+    "Loxostege_sticticalis": {
+      "diagnosisCode": "meadow_moth",
+      "cropCode": [
+        "sunflower",
+        "soybean",
+        "maize"
+      ]
+    },
+    "Etiella_zinckenella": {
+      "diagnosisCode": "soybean_pod_borer",
+      "cropCode": "soybean"
+    },
+    "Sitona_lineatus": {
+      "diagnosisCode": "pea_leaf_weevil",
+      "cropCode": "soybean"
+    },
+    "Halyomorpha_halys": {
+      "diagnosisCode": "marmorated_stink_bug",
+      "cropCode": [
+        "soybean",
+        "maize",
+        "sunflower"
+      ]
+    },
+    "Athalia_rosae": {
+      "diagnosisCode": "turnip_sawfly",
+      "cropCode": "rapeseed"
+    },
+    "Ceutorhynchus_obstrictus": {
+      "diagnosisCode": "cabbage_seed_weevil",
+      "cropCode": "rapeseed"
+    },
+    "Brevicoryne_brassicae": {
+      "diagnosisCode": "cabbage_aphid",
+      "cropCode": "rapeseed"
+    },
+    "Phyllotreta": {
+      "diagnosisCode": "crucifer_flea_beetles",
+      "cropCode": "rapeseed"
+    },
+    "Plutella_xylostella": {
+      "diagnosisCode": "diamondback_moth",
+      "cropCode": "rapeseed"
+    },
+    "Albugo_candida": {
+      "diagnosisCode": "white_rust_rapeseed",
+      "cropCode": "rapeseed"
+    },
+    "Erysiphe_cruciferarum": {
+      "diagnosisCode": "powdery_mildew_rapeseed",
+      "cropCode": "rapeseed"
+    },
+    "Ambrosia_artemisiifolia": {
+      "diagnosisCode": "common_ragweed",
+      "cropCode": [
+        "wheat_winter",
+        "barley",
+        "maize",
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "Cuscuta_campestris": {
+      "diagnosisCode": "dodder",
+      "cropCode": [
+        "soybean",
+        "sunflower",
+        "rapeseed"
+      ]
+    },
+    "Tetranychus_urticae": {
+      "diagnosisCode": "spider_mite",
+      "cropCode": [
+        "soybean",
+        "sunflower",
+        "maize"
+      ]
+    },
+    "Brassica_napus": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "rapeseed"
+    },
+    "Helianthus_annuus": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "sunflower"
+    },
+    "Glycine_max": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "soybean"
+    },
+    "Zea_mays": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "maize"
+    },
+    "Triticum_aestivum": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "wheat_winter"
+    },
+    "Agrotis_ipsilon": {
+      "diagnosisCode": "cutworm",
+      "cropCode": [
+        "wheat_winter",
+        "barley",
+        "maize",
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "Spodoptera_exigua": {
+      "diagnosisCode": "beet_armyworm",
+      "cropCode": [
+        "sunflower",
+        "soybean",
+        "maize"
+      ]
+    },
+    "Mamestra_brassicae": {
+      "diagnosisCode": "cabbage_moth",
+      "cropCode": [
+        "rapeseed",
+        "sunflower"
+      ]
+    },
+    "Gryllotalpa_gryllotalpa": {
+      "diagnosisCode": "mole_cricket",
+      "cropCode": [
+        "maize",
+        "sunflower",
+        "soybean"
+      ]
+    },
+    "Cephus_pygmaeus": {
+      "diagnosisCode": "wheat_stem_sawfly",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "Ustilago": {
+      "diagnosisCode": "loose_smut_wheat",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    }
+  }
+}

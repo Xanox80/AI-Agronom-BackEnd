@@ -11,11 +11,16 @@ describe('CatalogService', () => {
 
   it('filters diagnoses by crop and category', async () => {
     const maize = await ctx.catalog.listDiagnoses({ cropId: await cropId('maize'), category: 'pest' as never });
-    expect(maize.map((d) => d.code).sort()).toEqual(['european_corn_borer', 'spider_mite', 'western_corn_rootworm']);
+    expect(maize.map((d) => d.code).sort()).toEqual([
+      'beet_armyworm', 'cotton_bollworm', 'cutworm', 'european_corn_borer', 'marmorated_stink_bug', 'meadow_moth', 'mole_cricket',
+      'spider_mite', 'western_corn_rootworm', 'white_grubs', 'wireworm',
+    ]);
   });
 
-  it('searches diagnoses by Ukrainian name', async () => {
-    expect((await ctx.catalog.listDiagnoses({ q: 'іржа' })).map((d) => d.code).sort()).toEqual(['wheat_leaf_rust', 'wheat_yellow_rust']);
+  it('searches diagnoses by Ukrainian name in any letter case', async () => {
+    const expected = ['common_rust_maize', 'leaf_rust_barley', 'soybean_rust', 'stem_rust_wheat', 'sunflower_rust', 'wheat_leaf_rust', 'wheat_yellow_rust', 'white_rust_rapeseed'];
+    expect((await ctx.catalog.listDiagnoses({ q: 'іржа' })).map((d) => d.code).sort()).toEqual(expected);
+    expect((await ctx.catalog.listDiagnoses({ q: 'ІРЖА' })).map((d) => d.code).sort()).toEqual(expected);
   });
 
   it('flags the quarantine pest as critical', async () => {

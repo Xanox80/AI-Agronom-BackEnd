@@ -1,0 +1,40 @@
+{
+  "source": "wheat-henan",
+  "attribution": "Ma C. et al., Wheat Dataset, Zenodo 15621359 (CC BY 4.0)",
+  "classes": {
+    "Glume": {
+      "diagnosisCode": "glume_blotch_wheat",
+      "cropCode": "wheat_winter"
+    },
+    "LeafRust": {
+      "diagnosisCode": "wheat_leaf_rust",
+      "cropCode": "wheat_winter"
+    },
+    "Powdery": {
+      "diagnosisCode": "powdery_mildew_wheat",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "Scab": {
+      "diagnosisCode": "fusarium_head_blight",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "StripeRust": {
+      "diagnosisCode": "wheat_yellow_rust",
+      "cropCode": "wheat_winter"
+    },
+    "WheatEar": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "wheat_winter"
+    },
+    "WheatLeaf": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "wheat_winter"
+    }
+  }
+}

@@ -8,7 +8,7 @@ export enum TaskStatus { Open = 'open', InProgress = 'in_progress', Done = 'done
 export enum TaskPriority { Low = 'low', Normal = 'normal', High = 'high', Urgent = 'urgent' }
 export enum ObservationStatus { Draft = 'draft', PendingSync = 'pending_sync', Synced = 'synced', Diagnosed = 'diagnosed', Confirmed = 'confirmed' }
 export enum WeatherVerdict { Go = 'go', NoGo = 'no_go', Wait = 'wait' }
-export enum ExpertCaseReason { LowConfidence = 'low_confidence', UserModelDisagreement = 'user_model_disagreement', RareClass = 'rare_class', OutOfDistribution = 'out_of_distribution', UnsureMode = 'unsure_mode' }
+export enum ExpertCaseReason { LowConfidence = 'low_confidence', UserModelDisagreement = 'user_model_disagreement', RareClass = 'rare_class', OutOfDistribution = 'out_of_distribution', UnsureMode = 'unsure_mode', NotInCatalogue = 'not_in_catalogue' }
 export enum ExpertCaseStatus { Open = 'open', InReview = 'in_review', Resolved = 'resolved' }
 export enum ProposalStatus { Pending = 'pending', Approved = 'approved', Rejected = 'rejected' }
 export enum ProductSource { Registry = 'registry', InternalTechCard = 'internal_tech_card', DemoSeed = 'demo_seed' }

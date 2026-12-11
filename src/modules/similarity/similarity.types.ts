@@ -11,7 +11,8 @@ export interface ImageEmbedder {
 /** What is stored next to each vector: the label, never the image itself. */
 export interface ReferencePayload {
   diagnosisCode: string;
-  cropCode: string;
+  /** An array for classes shared by several crops; Qdrant matches a crop filter against any element. */
+  cropCode: string | string[];
   /** Dataset name from the mapping file, e.g. "plantvillage" or "expert". */
   source: string;
   /** Path relative to the dataset folder (or the photo storage key for confirmed observations). */

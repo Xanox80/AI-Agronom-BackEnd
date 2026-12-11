@@ -23,6 +23,7 @@ export function buildExpertConfig(env: Env): ExpertConfig {
     rareClassPriorityBonus: r.number('EXPERT_PRIORITY_RARE_BONUS', 15),
     priorityByReason: {
       [ExpertCaseReason.OutOfDistribution]: r.number('EXPERT_PRIORITY_OUT_OF_DISTRIBUTION', 80),
+      [ExpertCaseReason.NotInCatalogue]: r.number('EXPERT_PRIORITY_NOT_IN_CATALOGUE', 75),
       [ExpertCaseReason.UserModelDisagreement]: r.number('EXPERT_PRIORITY_DISAGREEMENT', 70),
       [ExpertCaseReason.UnsureMode]: r.number('EXPERT_PRIORITY_UNSURE', 50),
       [ExpertCaseReason.LowConfidence]: r.number('EXPERT_PRIORITY_LOW_CONFIDENCE', 40),

@@ -1,0 +1,18 @@
+{
+  "source": "agml-soybean",
+  "attribution": "Project AgML: soybean leaf disease classification (CC BY 4.0)",
+  "classes": {
+    "Bacterial_leaf_blight": {
+      "diagnosisCode": "bacterial_blight_soybean",
+      "cropCode": "soybean"
+    },
+    "Septoria_brown_spot": {
+      "diagnosisCode": "septoria_brown_spot_soybean",
+      "cropCode": "soybean"
+    },
+    "Healthy": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "soybean"
+    }
+  }
+}

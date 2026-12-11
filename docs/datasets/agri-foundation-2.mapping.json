@@ -1,0 +1,18 @@
+{
+  "source": "agri-foundation-2",
+  "attribution": "Agri-Foundation-145k, Zenodo 18214758 (CC BY 4.0; PlantSeg/PlantWild/PlantDoc/Wheat sources)",
+  "classes": {
+    "soybean_rust": {
+      "diagnosisCode": "soybean_rust",
+      "cropCode": "soybean"
+    },
+    "wheat_leaf_rust": {
+      "diagnosisCode": "wheat_leaf_rust",
+      "cropCode": "wheat_winter"
+    },
+    "soybean_healthy": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "soybean"
+    }
+  }
+}

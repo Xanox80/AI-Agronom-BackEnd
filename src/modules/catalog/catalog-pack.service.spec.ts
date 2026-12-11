@@ -1,6 +1,7 @@
 import { CropEntity, ProductEntity } from '../../domain/entities';
 import { ProposalEntityType, ProposalOperation, Role } from '../../domain/enums';
 import { createCatalogContext, TEST_REGION } from './__fixtures__/catalog-test-context';
+import { SEED_CROPS } from './seed/seed-crops';
 
 const chief = { id: 'u-chief', role: Role.ChiefAgronomist };
 
@@ -12,7 +13,7 @@ describe('CatalogPackService', () => {
   it('builds a full pack with products, substances and reference image urls', async () => {
     const pack = await ctx.packs.build(TEST_REGION);
     expect(pack).toMatchObject({ regionCode: TEST_REGION, version: 1, sinceVersion: null, deleted: {} });
-    expect(pack.crops).toHaveLength(5);
+    expect(pack.crops).toHaveLength(SEED_CROPS.length);
     expect(pack.thresholds.length).toBeGreaterThan(0);
     expect(pack.products[0].activeSubstances.length).toBeGreaterThan(0);
     expect(pack.referenceImages[0].url).toMatch(/^\/api\/v1\/catalog\/reference-images\/.+\/file$/);
