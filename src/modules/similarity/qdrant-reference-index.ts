@@ -62,7 +62,7 @@ export class QdrantReferenceIndex implements ReferenceIndex {
       const payload = point.payload as Partial<ReferencePayload> | null | undefined;
       return {
         id: String(point.id), attribution: payload?.attribution ?? payload?.source ?? '',
-        diagnosisCode: payload?.diagnosisCode ?? '', cropCode: payload?.cropCode ?? '', score: point.score,
+        diagnosisCode: payload?.diagnosisCode ?? '', cropCode: [payload?.cropCode ?? ''].flat()[0] ?? '', score: point.score,
       };
     }).filter((neighbour) => neighbour.diagnosisCode);
   }

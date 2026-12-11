@@ -1,0 +1,10 @@
+{
+  "source": "gbif-barley",
+  "attribution": "iNaturalist via GBIF (CC0 / CC BY, see credits.csv)",
+  "classes": {
+    "Hordeum_vulgare": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "barley"
+    }
+  }
+}

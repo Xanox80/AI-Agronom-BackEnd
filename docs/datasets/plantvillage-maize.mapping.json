@@ -1,0 +1,14 @@
+{
+  "source": "plantvillage-maize",
+  "attribution": "PlantVillage",
+  "classes": {
+    "Corn_(maize)___Common_rust_": {
+      "diagnosisCode": "common_rust_maize",
+      "cropCode": "maize"
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "diagnosisCode": "gray_leaf_spot_maize",
+      "cropCode": "maize"
+    }
+  }
+}

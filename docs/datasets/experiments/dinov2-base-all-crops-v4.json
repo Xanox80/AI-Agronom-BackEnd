@@ -1,0 +1,107 @@
+{
+  "name": "dinov2-base-all-crops-v4",
+  "embedder": {
+    "model": "onnx-community/dinov2-base",
+    "dtype": "fp16"
+  },
+  "datasets": [
+    {
+      "folder": "wheat-plant-diseases",
+      "mapping": "docs/datasets/wheat-plant-diseases.mapping.json"
+    },
+    {
+      "folder": "wheat-leaf",
+      "mapping": "docs/datasets/wheat-leaf.mapping.json"
+    },
+    {
+      "folder": "plantvillage",
+      "mapping": "docs/datasets/plantvillage.mapping.json"
+    },
+    {
+      "folder": "gbif",
+      "mapping": "docs/datasets/gbif-pests.mapping.json"
+    },
+    {
+      "folder": "sunflower-leaf",
+      "mapping": "docs/datasets/sunflower-leaf.mapping.json"
+    },
+    {
+      "folder": "asdid-soybean",
+      "mapping": "docs/datasets/asdid-soybean.mapping.json"
+    },
+    {
+      "folder": "jic-wheat",
+      "mapping": "docs/datasets/jic-wheat.mapping.json"
+    },
+    {
+      "folder": "gbif-catalogue",
+      "mapping": "docs/datasets/gbif-catalogue.mapping.json"
+    },
+    {
+      "folder": "plantvillage-maize",
+      "mapping": "docs/datasets/plantvillage-maize.mapping.json"
+    },
+    {
+      "folder": "sunflower-leaf-extra",
+      "mapping": "docs/datasets/sunflower-leaf-extra.mapping.json"
+    },
+    {
+      "folder": "asdid-soybean-blight",
+      "mapping": "docs/datasets/asdid-soybean-blight.mapping.json"
+    },
+    {
+      "folder": "agml-sunflower",
+      "mapping": "docs/datasets/agml-sunflower.mapping.json"
+    },
+    {
+      "folder": "agml-soybean",
+      "mapping": "docs/datasets/agml-soybean.mapping.json"
+    },
+    {
+      "folder": "inria-maize",
+      "mapping": "docs/datasets/inria-maize.mapping.json"
+    },
+    {
+      "folder": "ct-pestnet",
+      "mapping": "docs/datasets/ct-pestnet.mapping.json"
+    },
+    {
+      "folder": "asdid-soybean-more",
+      "mapping": "docs/datasets/asdid-soybean-more.mapping.json"
+    },
+    {
+      "folder": "agri-foundation",
+      "mapping": "docs/datasets/agri-foundation.mapping.json"
+    },
+    {
+      "folder": "wheat-henan",
+      "mapping": "docs/datasets/wheat-henan.mapping.json"
+    },
+    {
+      "folder": "barley-rust-ramularia",
+      "mapping": "docs/datasets/barley-rust-ramularia.mapping.json"
+    },
+    {
+      "folder": "soya-healthvision",
+      "mapping": "docs/datasets/soya-healthvision.mapping.json"
+    },
+    {
+      "folder": "soy-rust-dataverse",
+      "mapping": "docs/datasets/soy-rust-dataverse.mapping.json"
+    },
+    {
+      "folder": "agri-foundation-2",
+      "mapping": "docs/datasets/agri-foundation-2.mapping.json"
+    },
+    {
+      "folder": "gbif-barley",
+      "mapping": "docs/datasets/gbif-barley.mapping.json"
+    }
+  ],
+  "testFraction": 0.2,
+  "training": {
+    "epochs": 600,
+    "learningRate": 0.8,
+    "l2": 0.0001
+  }
+}

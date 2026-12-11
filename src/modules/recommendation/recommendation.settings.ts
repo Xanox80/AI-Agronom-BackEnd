@@ -51,6 +51,6 @@ export function readRecommendationSettings(config: ConfigService<AppConfig, true
     approachingThresholdFraction: reader.number('RECOMMENDATION_APPROACHING_THRESHOLD_FRACTION', 0.7),
     defaultCropCycleDays: reader.number('RECOMMENDATION_DEFAULT_CROP_CYCLE_DAYS', 150),
     cropCycleDays: parseCropCycles(reader.list('RECOMMENDATION_CROP_CYCLE_DAYS',
-      ['wheat_winter:300', 'maize:150', 'sunflower:130', 'soybean:130', 'rapeseed:330'])),
+      ['wheat_winter:300', 'barley:120', 'maize:150', 'sunflower:130', 'soybean:130', 'rapeseed:330'])),
   };
 }

@@ -1,0 +1,10 @@
+{
+  "source": "asdid-soybean-blight",
+  "attribution": "Zenodo: Auburn Soybean Disease Image Dataset 7304859 (CC0)",
+  "classes": {
+    "bacterial_blight": {
+      "diagnosisCode": "bacterial_blight_soybean",
+      "cropCode": "soybean"
+    }
+  }
+}

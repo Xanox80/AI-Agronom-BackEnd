@@ -1,5 +1,5 @@
 import { SoftmaxModel } from '../classifier/softmax-classifier';
-import { evaluate, quickAccuracy, TestPhoto } from './lab-evaluation';
+import { evaluate, evaluateWithinCrops, quickAccuracy, TestPhoto } from './lab-evaluation';
 
 /** Picks the class whose axis the vector points along: [1,0,0] -> a, [0,1,0] -> b, [0,0,1] -> c. */
 const model: SoftmaxModel = {
@@ -37,5 +37,16 @@ describe('evaluate', () => {
 
   it('gives the same plain accuracy cheaply', () => {
     expect(quickAccuracy(model, photos)).toBeCloseTo(4 / 5);
+  });
+
+  it('scores each photo only against the diagnoses of its own crop', () => {
+    const wheatRust = { ...photo([1, 0, 0], 'a'), crops: ['wheat'] };
+    const maizeSmutLookingLikeB = { ...photo([0, 1, 0.5], 'c'), crops: ['maize'] };
+    const codesByCrop = new Map([['wheat', new Set(['a', 'b'])], ['maize', new Set(['b', 'c'])]]);
+
+    expect(evaluateWithinCrops(model, [wheatRust, maizeSmutLookingLikeB], codesByCrop)).toEqual([
+      { crop: 'maize', total: 1, accuracy: 0, top3Accuracy: 1 },
+      { crop: 'wheat', total: 1, accuracy: 1, top3Accuracy: 1 },
+    ]);
   });
 });

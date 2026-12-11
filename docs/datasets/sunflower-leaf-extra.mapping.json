@@ -1,0 +1,14 @@
+{
+  "source": "sunflower-leaf-extra",
+  "attribution": "Mendeley: Sunflower Leaf Disease Image Dataset c5mxmfmprt (CC BY 4.0)",
+  "classes": {
+    "Alternaria Leaf Spot": {
+      "diagnosisCode": "alternaria_sunflower",
+      "cropCode": "sunflower"
+    },
+    "Powdery Mildew": {
+      "diagnosisCode": "powdery_mildew_sunflower",
+      "cropCode": "sunflower"
+    }
+  }
+}

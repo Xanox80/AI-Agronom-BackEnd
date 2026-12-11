@@ -36,8 +36,14 @@ describe('ExpertCaseService', () => {
 
   it('opens a disagreement case', async () => {
     const { service, saved } = build(result, { probability: 0.9, diagnosisId: 'd1' }, false);
-    await service.openForDisagreement('o1');
+    await service.openForUser('o1', ExpertCaseReason.UserModelDisagreement);
     expect(saved[0]).toMatchObject({ reason: ExpertCaseReason.UserModelDisagreement });
+  });
+
+  it('opens a case for a problem missing from the catalogue', async () => {
+    const { service, saved } = build(result, { probability: 0.9, diagnosisId: 'd1' }, false);
+    await service.openForUser('o1', ExpertCaseReason.NotInCatalogue);
+    expect(saved[0]).toMatchObject({ reason: ExpertCaseReason.NotInCatalogue, observationId: 'o1' });
   });
 
   it('does not duplicate an unresolved case for the same observation', async () => {

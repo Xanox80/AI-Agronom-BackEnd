@@ -3,6 +3,7 @@ export interface SeedBbchPhase { from: number; to: number; phase: string; nameUk
 
 export const SEED_CROPS: SeedCrop[] = [
   { code: 'wheat_winter', nameUk: 'Пшениця озима', nameEn: 'Winter wheat' },
+  { code: 'barley', nameUk: 'Ячмінь', nameEn: 'Barley' },
   { code: 'maize', nameUk: 'Кукурудза', nameEn: 'Maize' },
   { code: 'sunflower', nameUk: 'Соняшник', nameEn: 'Sunflower' },
   { code: 'soybean', nameUk: 'Соя', nameEn: 'Soybean' },

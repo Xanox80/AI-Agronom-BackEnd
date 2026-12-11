@@ -1,0 +1,26 @@
+{
+  "source": "soya-healthvision",
+  "attribution": "MH SoyaHealthVision, Mendeley hkbgh5s3b7 via Project AgML (CC BY 4.0)",
+  "classes": {
+    "Frogeye": {
+      "diagnosisCode": "frogeye_leaf_spot_soybean",
+      "cropCode": "soybean"
+    },
+    "Healthy": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "soybean"
+    },
+    "Mosaic": {
+      "diagnosisCode": "soybean_mosaic",
+      "cropCode": "soybean"
+    },
+    "Rust": {
+      "diagnosisCode": "soybean_rust",
+      "cropCode": "soybean"
+    },
+    "Septoria_brown_spot": {
+      "diagnosisCode": "septoria_brown_spot_soybean",
+      "cropCode": "soybean"
+    }
+  }
+}

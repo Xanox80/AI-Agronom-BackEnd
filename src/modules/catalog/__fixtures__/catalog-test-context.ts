@@ -28,8 +28,8 @@ export async function createCatalogContext() {
   const config = { get: (key: keyof typeof settings) => settings[key] } as unknown as ConfigService<AppConfig, true>;
   const repo = dataSource.getRepository.bind(dataSource);
 
-  const seeder = new CatalogSeedService(dataSource, config);
   const status = new CatalogStatusService(repo(CatalogStateEntity), repo(ProductEntity), config);
+  const seeder = new CatalogSeedService(dataSource, config, status);
   const catalog = new CatalogService(
     repo(CropEntity), repo(BbchStageEntity), repo(CatalogDiagnosisEntity), repo(ThresholdEntity), repo(ActiveSubstanceEntity),
     repo(ProductEntity), repo(ProductActiveSubstanceEntity), repo(ProductRegistrationEntity), repo(ReferenceImageEntity), config,

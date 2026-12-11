@@ -33,7 +33,13 @@ npm run fetch:gbif -- --taxon <GBIF taxon key> --label <class folder> --out C:/a
 
 `fetch:gbif` downloads research-grade iNaturalist photos of one species and keeps only CC0 / CC BY ones; the
 credit of each photo goes to `credits.csv` beside them. Taxon keys: Oulema melanopus 1048319, Ostrinia nubilalis
-8223165, Diabrotica virgifera 1048497, Brassicogethes aeneus 4452928, Psylliodes chrysocephala 1048471.
+8223165, Diabrotica virgifera 1048497, Brassicogethes aeneus 4452928, Psylliodes chrysocephala 1048471. The keys of
+the all-crops set are in `gbif-catalogue.mapping.json` folder names; look one up with
+`https://api.gbif.org/v1/species/match?name=<Latin name>` (iNaturalist files some species under a newer name, e.g.
+*Ustilago maydis* is *Mycosarcoma maydis* 8699607).
+
+Keep each new batch of a source in its own folder and mapping (`source`): the lab keeps a source's cached photos only
+while their files are on disk, so adding files to a folder whose older photos were deleted drops those from training.
 
 ## Training lab
 
@@ -66,7 +72,9 @@ of the path. The embedding cache outlives the photos: with the photos deleted, t
 `attribution` (optional) is the credit shown under the dataset's photos when they are offered for comparison.
 Index datasets from below `SIMILARITY_DATASETS_DIR` (default `data/datasets`), otherwise their photos cannot be shown.
 
-`diagnosisCode` and `cropCode` must be catalogue codes (`src/modules/catalog/seed/`). The indexer warns about
+`diagnosisCode` and `cropCode` must be catalogue codes (`src/modules/catalog/seed/`). `cropCode` may be a list
+(`["maize", "soybean"]`) for a class that looks the same on several crops, e.g. a polyphagous pest; the photos are
+then found as neighbours for each of those crops. The indexer warns about
 unknown ones. `source` is part of each point id, so re-indexing the same files updates points instead of duplicating.
 
 ## Indexing
@@ -106,6 +114,16 @@ Changing `SIMILARITY_EMBEDDER_MODEL` or `SIMILARITY_EMBEDDER_DTYPE` produces inc
 | Sunflower Leaf Disease | Mendeley Data `c5mxmfmprt` (CC BY 4.0) | sunflower downy mildew, healthy | field, Bangladesh |
 | ASDID soybean | Zenodo `7304859` (CC0) | soybean downy mildew, healthy | one zip per class (`downey_mildew.zip`, `unused_healthy.zip`) |
 | iNaturalist via GBIF | `npm run fetch:gbif` (CC0 / CC BY only) | cereal leaf beetle, corn borer, rootworm, pollen beetle, flea beetle | adult insects, field |
+| iNaturalist via GBIF, all crops | `gbif-catalogue` (CC0 / CC BY only) | common smut, ergot, sunflower rust, grey mould, broomrape, white rust, rapeseed powdery mildew, ragweed, dodder, 15 pests, healthy plants of each crop | field; fungi and weeds are often photographed on wild hosts |
+| PlantVillage maize | GitHub `spMohanty/PlantVillage-Dataset` `raw/color` (`plantvillage-maize`) | common rust, gray leaf spot | lab photos on plain background |
+| Sunflower Leaf Disease, more classes | Mendeley `c5mxmfmprt` (`sunflower-leaf-extra`) | sunflower alternaria, powdery mildew | same set as above, the classes not used before |
+| ASDID bacterial blight | Zenodo `7304859` `bacterial_blight.zip` (`asdid-soybean-blight`) | soybean bacterial blight | download via `https://zenodo.org/api/records/7304859/files/<file>/content` |
+| ASDID more classes | Zenodo `7304859` (`asdid-soybean-more`) | soybean frogeye, cercospora leaf blight, potassium deficiency | CC0 |
+| Project AgML sunflower / soybean | Hugging Face `Project-AgML/sunflower_disease_classification`, `soybean_leaf_disease_classification` (`agml-*`) | grey mould, downy mildew, septoria brown spot, bacterial blight, healthy | CC BY 4.0, parquet shards |
+| Inria maize | Hugging Face `InriaXagriscienceFM/maize_corn_corn_leaf_disease_detection` (`inria-maize`) | common rust, leaf blight, gray leaf spot, healthy | CC BY 4.0 |
+| IP102 / CT-PestNet | Hugging Face `Project-AgML/CT_PestNet_crop_pest_classification` (`ct-pestnet`) | wireworms, grubs, mole cricket, wheat thrips, sawflies, blossom midge, cutworms, armyworms, aphids, mites, corn borer, flea beetles | CC BY 4.0 as published by AgML |
+| Wheat Henan (Ma 2024) | Zenodo `15621359` `xiaomai.zip` (`wheat-henan`) | wheat glume blotch, leaf/stripe rust, scab, powdery mildew, healthy ears and leaves | CC BY 4.0, YOLO set: class is the file-name prefix |
+| Agri-Foundation-145k | Zenodo `18214758` (`agri-foundation`) | wheat stem rust, root rot, spot blotch, black point, black chaff, loose smut, stripe rust, scab; maize smut, rust; soybean mosaic, frogeye | CC BY 4.0 aggregate of PlantSeg, PlantWild, PlantDoc and a wheat set: check each component's licence before commercial use |
 | INRAE field leaf fragments | Recherche Data Gouv `10.57745/VYR8ZF`, `A6RPFO`, `0U7D1V` (CC BY-NC) | wheat diseases, sunflower phomopsis, rapeseed phoma/alternaria | best field data, but non-commercial |
 | IP102 | GitHub `xpwu95/IP102` | aphids, corn borer, pollen beetle, ... | pests; labelled by class id, needs sorting into folders |
 

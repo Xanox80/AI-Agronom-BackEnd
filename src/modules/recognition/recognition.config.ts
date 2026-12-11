@@ -18,7 +18,7 @@ export type RecognitionConfig = AppConfig['recognition'] & {
   minFrameProbability: number;
 };
 
-const DEFAULT_PLANTS_PER_M2_BY_CROP = 'wheat_winter:400,rapeseed:50,soybean:45,maize:7,sunflower:6';
+const DEFAULT_PLANTS_PER_M2_BY_CROP = 'wheat_winter:400,barley:400,rapeseed:50,soybean:45,maize:7,sunflower:6';
 
 /** "crop:value,crop:value" to a map; a malformed entry fails startup rather than skewing densities. */
 function parseCropNumbers(raw: string): Record<string, number> {

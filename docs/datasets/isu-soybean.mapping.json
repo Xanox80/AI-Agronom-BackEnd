@@ -1,0 +1,26 @@
+{
+  "source": "isu-soybean",
+  "attribution": "Iowa State soybean leaf stress, Zenodo 13823148 (CC BY 4.0)",
+  "classes": {
+    "frogeye": {
+      "diagnosisCode": "frogeye_leaf_spot_soybean",
+      "cropCode": "soybean"
+    },
+    "healthy": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "soybean"
+    },
+    "iron_deficiency": {
+      "diagnosisCode": "iron_deficiency_soybean",
+      "cropCode": "soybean"
+    },
+    "potassium_deficiency": {
+      "diagnosisCode": "potassium_deficiency",
+      "cropCode": "soybean"
+    },
+    "sudden_death": {
+      "diagnosisCode": "sudden_death_syndrome_soybean",
+      "cropCode": "soybean"
+    }
+  }
+}

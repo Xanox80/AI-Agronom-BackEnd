@@ -1,0 +1,22 @@
+{
+  "source": "inria-maize",
+  "attribution": "Inria x Agriscience: maize leaf disease (CC BY 4.0)",
+  "classes": {
+    "Common_rust": {
+      "diagnosisCode": "common_rust_maize",
+      "cropCode": "maize"
+    },
+    "Leaf_blight": {
+      "diagnosisCode": "northern_leaf_blight_maize",
+      "cropCode": "maize"
+    },
+    "Gray_leaf_spot": {
+      "diagnosisCode": "gray_leaf_spot_maize",
+      "cropCode": "maize"
+    },
+    "Healthy": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "maize"
+    }
+  }
+}

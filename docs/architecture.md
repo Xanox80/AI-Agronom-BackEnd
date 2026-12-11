@@ -75,7 +75,7 @@ Location: `backend/src/domain/**` (scaffold-owned). Entities extend `BaseEntity`
 - SQLite types: `uuid`->varchar(36), `json`->simple-json (text), `enum`->varchar with a TS enum, `datetime`->datetime, `bool`->boolean.
 
 Enums (in `backend/src/domain/enums.ts`, mirrored in `frontend/src/app/core/api/models`):
-`Role` = scout | chief_agronomist | mechanic | expert. `ProblemCategory` = disease | pest | weed | nutrition | abiotic_stress | mechanical_damage | normal. `Organ` = leaf | ear | stem | fruit | root | pest | field. `ActionLevel` = observe | threshold | treat | urgent. `RecommendationStatus` = draft | approved | rejected. `TaskType` = treatment | reinspection | sampling. `TaskStatus` = open | in_progress | done | cancelled. `TaskPriority` = low | normal | high | urgent. `ObservationStatus` = draft | pending_sync | synced | diagnosed | confirmed. `WeatherVerdict` = go | no_go | wait. `ExpertCaseReason` = low_confidence | user_model_disagreement | rare_class | out_of_distribution | unsure_mode. `ExpertCaseStatus` = open | in_review | resolved. `ProposalStatus` = pending | approved | rejected. `ProductSource` = registry | internal_tech_card | demo_seed. `PestStage` = imago | larva | nymph | egg | pupa | unknown. `LabelSource` = user | expert | model.
+`Role` = scout | chief_agronomist | mechanic | expert. `ProblemCategory` = disease | pest | weed | nutrition | abiotic_stress | mechanical_damage | normal. `Organ` = leaf | ear | stem | fruit | root | pest | field. `ActionLevel` = observe | threshold | treat | urgent. `RecommendationStatus` = draft | approved | rejected. `TaskType` = treatment | reinspection | sampling. `TaskStatus` = open | in_progress | done | cancelled. `TaskPriority` = low | normal | high | urgent. `ObservationStatus` = draft | pending_sync | synced | diagnosed | confirmed. `WeatherVerdict` = go | no_go | wait. `ExpertCaseReason` = low_confidence | user_model_disagreement | rare_class | out_of_distribution | unsure_mode | not_in_catalogue. `ExpertCaseStatus` = open | in_review | resolved. `ProposalStatus` = pending | approved | rejected. `ProductSource` = registry | internal_tech_card | demo_seed. `PestStage` = imago | larva | nymph | egg | pupa | unknown. `LabelSource` = user | expert | model.
 
 ### 2.1 Identity and tenancy
 
@@ -113,7 +113,7 @@ Enums (in `backend/src/domain/enums.ts`, mirrored in `frontend/src/app/core/api/
 
 All catalogue rows carry `source` (ProductSource or text), `sourceRef` varchar, `verifiedAt` date nullable, `isDemo` bool, `regionCode` nullable (null = all regions), `version` int.
 
-**crops**: id; `code` unique (wheat_winter, maize, sunflower, soybean, rapeseed); `nameUk`, `nameEn`.
+**crops**: id; `code` unique (wheat_winter, barley, maize, sunflower, soybean, rapeseed); `nameUk`, `nameEn`.
 
 **bbch_stages**: id; `cropId`; `bbchFrom` int; `bbchTo` int; `nameUk`, `nameEn`; `phase` varchar (vegetative | flowering | ripening ...).
 
@@ -337,6 +337,7 @@ Conflict rule: server wins on `diagnosis`, `recommendation`, and `catalog`; last
 | POST /expert/cases/:id/labels | E | `{action: "confirm"|"change"|"add_new_class"|"reject", diagnosisId?, newClass?: {code, nameUk, nameEn, problemCategory, cropIds}, affectedRegion?: {type: "rect"|"polygon", points: [{x,y}], photoSeq}, comment?}` -> LabelDto (weight from labeler trust; `add_new_class` creates a catalogue proposal) |
 | POST /expert/cases/:id/resolve | E | `{finalDiagnosisId}` -> ExpertCaseDto (resolves; consensus weighted by label weights; resolved labels flagged `inDataset`) |
 | POST /feedback | S,C | `{observationId, clientId, finalDiagnosisId, correctedFromModel}` -> 204 (user label with user trust weight; opens an expert case on disagreement) |
+| POST /feedback/not-in-catalogue | S,C | `{observationId, comment?}` (comment = the scout's guess, max 500) -> 204 (none of the catalogue diagnoses fits: opens an expert case `not_in_catalogue` with a user label `add_new_class`; 404 before the observation has a diagnosis) |
 | GET /expert/dataset/stats | E,C | -> `{labeled, byDiagnosis: [{code, count}], pendingReview, exportableCount}` |
 | GET /expert/dataset/export | E | `?since` -> NDJSON of `{photoUrl, diagnosisCode, weight, region?, cropCode, bbch, context}` (data flywheel step 3) |
 
@@ -420,7 +421,7 @@ Existing `backend/.env` holds the real `GEMINI_API_KEY`: never print/overwrite. 
 | SIMILARITY_NEIGHBOURS | 20 | neighbours per photo, filtered by the observation crop |
 | SIMILARITY_BLEND_WEIGHT | 0.3 | raw score = (1 - w) * provider + w * neighbour vote, before calibration |
 | SIMILARITY_VOTE_EXPONENT | 4 | neighbour vote weight = cosine similarity ^ exponent |
-| SIMILARITY_OOD_MIN_SCORE | 0 | best neighbour similarity below this -> `out_of_distribution`; 0 = off (CLIP similarities sit around 0.8-0.95, tune on data) |
+| SIMILARITY_OOD_MIN_SCORE | 0 | best neighbour similarity below this -> `out_of_distribution`; 0 = off; tune on data: for dinov2-base 0.6 flags 3% of known photos and about a third of problems missing from the catalogue |
 | SIMILARITY_TIMEOUT_MS | 15000 | lookup budget; on timeout or error recognition continues without neighbours |
 | SIMILARITY_INDEX_BATCH_SIZE | 32 | images per upsert in `npm run index:references` |
 | SIMILARITY_CLASSIFIER_PATH | ./data/models/reference-classifier.json | probe trained by `npm run train:classifier` on the Qdrant vectors; when present it replaces the kNN vote (neighbours still give the OOD score); read once, restart after re-training |
@@ -455,7 +456,7 @@ Existing `backend/.env` holds the real `GEMINI_API_KEY`: never print/overwrite. 
 | RECOMMENDATION_RANK_WEIGHT_COST | 0.2 | |
 | RECOMMENDATION_AUTO_APPROVE_MIN_CONFIDENCE | 0.9 | floor, per-setting `minConfidence` cannot be lower |
 | CATALOG_STALE_DAYS | 180 | after this the pack is flagged stale (section 10) |
-| CATALOG_SEED_DEMO | true | seeds DEMO catalogue on first boot |
+| CATALOG_SEED_DEMO | true | seeds DEMO catalogue on first boot; on later boots adds diagnoses new to the seed, refreshes seed diagnoses not changed through a proposal, and bumps the catalogue version |
 | CATALOG_DEFAULT_REGION | UA-DEFAULT | |
 | SYNC_BACKOFF_BASE_MS | 2000 | server-advertised client backoff |
 | SYNC_BACKOFF_MAX_MS | 300000 | |
@@ -575,7 +576,7 @@ The provider requests structured JSON (`responseMimeType: "application/json"` + 
 
 ```json
 {
-  "crop": "wheat_winter | maize | sunflower | soybean | rapeseed | other | unknown",
+  "crop": "wheat_winter | barley | maize | sunflower | soybean | rapeseed | other | unknown",
   "organ": "leaf | ear | stem | fruit | root | pest | field | unknown",
   "problemCategory": "disease | pest | weed | nutrition | abiotic_stress | mechanical_damage | normal | unknown",
   "hypotheses": [

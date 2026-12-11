@@ -1,0 +1,114 @@
+{
+  "source": "agri-foundation",
+  "attribution": "Agri-Foundation-145k, Zenodo 18214758 (CC BY 4.0; PlantSeg/PlantWild/PlantDoc/Wheat sources)",
+  "classes": {
+    "wheat_blackpoint": {
+      "diagnosisCode": "black_point_wheat",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "wheat_fusariumfootrot": {
+      "diagnosisCode": "root_rot_wheat",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "wheat_healthyleaf": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "wheat_winter"
+    },
+    "wheat_leafblight": {
+      "diagnosisCode": "spot_blotch_wheat",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "wheat_black_chaff": {
+      "diagnosisCode": "black_chaff_wheat",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "wheat_head_scab": {
+      "diagnosisCode": "fusarium_head_blight",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "wheat_loose_smut": {
+      "diagnosisCode": "loose_smut_wheat",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "wheat_powdery_mildew": {
+      "diagnosisCode": "powdery_mildew_wheat",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "wheat_septoria": {
+      "diagnosisCode": "septoria_leaf_blotch",
+      "cropCode": "wheat_winter"
+    },
+    "wheat_stem_rust": {
+      "diagnosisCode": "stem_rust_wheat",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "wheat_stripe_rust": {
+      "diagnosisCode": "wheat_yellow_rust",
+      "cropCode": "wheat_winter"
+    },
+    "corn_smut": {
+      "diagnosisCode": "common_smut_maize",
+      "cropCode": "maize"
+    },
+    "corn_rust": {
+      "diagnosisCode": "common_rust_maize",
+      "cropCode": "maize"
+    },
+    "corn_gray_spot": {
+      "diagnosisCode": "gray_leaf_spot_maize",
+      "cropCode": "maize"
+    },
+    "corn_northern_blight": {
+      "diagnosisCode": "northern_leaf_blight_maize",
+      "cropCode": "maize"
+    },
+    "corn_healthy": {
+      "diagnosisCode": "healthy_plant",
+      "cropCode": "maize"
+    },
+    "soybean_bacterial_blight": {
+      "diagnosisCode": "bacterial_blight_soybean",
+      "cropCode": "soybean"
+    },
+    "soybean_brown_spot": {
+      "diagnosisCode": "septoria_brown_spot_soybean",
+      "cropCode": "soybean"
+    },
+    "soybean_downy_mildew": {
+      "diagnosisCode": "soybean_downy_mildew",
+      "cropCode": "soybean"
+    },
+    "soybean_frog_eye_spot": {
+      "diagnosisCode": "frogeye_leaf_spot_soybean",
+      "cropCode": "soybean"
+    },
+    "soybean_mosaic": {
+      "diagnosisCode": "soybean_mosaic",
+      "cropCode": "soybean"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
-  ArrayMinSize, IsArray, IsEnum, IsIn, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID, Max, Min, ValidateNested,
+  ArrayMinSize, IsArray, IsEnum, IsIn, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID, Max, MaxLength, Min, ValidateNested,
 } from 'class-validator';
 import { LabelAction, ProblemCategory } from '../../../domain/enums';
 
@@ -43,4 +43,12 @@ export class FeedbackDto {
   @ApiProperty() @IsUUID() clientId: string;
   @ApiProperty() @IsUUID() finalDiagnosisId: string;
   @ApiProperty() @IsIn([true, false]) correctedFromModel: boolean;
+}
+
+export const NOT_IN_CATALOGUE_COMMENT_MAX = 500;
+
+export class NotInCatalogueDto {
+  @ApiProperty() @IsUUID() observationId: string;
+  @ApiPropertyOptional({ maxLength: NOT_IN_CATALOGUE_COMMENT_MAX, description: 'What the scout thinks it is' })
+  @IsOptional() @IsString() @MaxLength(NOT_IN_CATALOGUE_COMMENT_MAX) comment?: string;
 }

@@ -1,0 +1,108 @@
+{
+  "source": "cerealpestaid",
+  "attribution": "CerealPestAID dataset, University of Idaho (MIT), huggingface.co/datasets/sheneman/CerealPestAID-dataset",
+  "classes": {
+    "bird_cherry_oat_aphid": {
+      "diagnosisCode": "cereal_aphids",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "cereal_grass_aphid": {
+      "diagnosisCode": "cereal_aphids",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "english_grain_aphid": {
+      "diagnosisCode": "cereal_aphids",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "rose_grain_aphid": {
+      "diagnosisCode": "cereal_aphids",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "russian_wheat_aphid": {
+      "diagnosisCode": "cereal_aphids",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "greenbug": {
+      "diagnosisCode": "cereal_aphids",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "cereal_leaf_beetle": {
+      "diagnosisCode": "cereal_leaf_beetle",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    },
+    "clickbeetles_wireworms": {
+      "diagnosisCode": "wireworm",
+      "cropCode": [
+        "wheat_winter",
+        "barley",
+        "maize",
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "cutworms": {
+      "diagnosisCode": "cutworm",
+      "cropCode": [
+        "wheat_winter",
+        "barley",
+        "maize",
+        "sunflower",
+        "soybean",
+        "rapeseed"
+      ]
+    },
+    "cabbage_seedpod_weevil": {
+      "diagnosisCode": "cabbage_seed_weevil",
+      "cropCode": "rapeseed"
+    },
+    "cabbage_aphid": {
+      "diagnosisCode": "cabbage_aphid",
+      "cropCode": "rapeseed"
+    },
+    "crucifer_flea_beetle": {
+      "diagnosisCode": "crucifer_flea_beetles",
+      "cropCode": "rapeseed"
+    },
+    "striped_flea_beetle": {
+      "diagnosisCode": "crucifer_flea_beetles",
+      "cropCode": "rapeseed"
+    },
+    "diamondback_moth": {
+      "diagnosisCode": "diamondback_moth",
+      "cropCode": "rapeseed"
+    },
+    "pea_leaf_weevil": {
+      "diagnosisCode": "pea_leaf_weevil",
+      "cropCode": "soybean"
+    },
+    "hessian_fly": {
+      "diagnosisCode": "hessian_fly",
+      "cropCode": [
+        "wheat_winter",
+        "barley"
+      ]
+    }
+  }
+}

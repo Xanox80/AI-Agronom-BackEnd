@@ -7,6 +7,15 @@ export interface TestPhoto {
   source: string;
   /** Absolute file path, for showing the photo in the report. */
   file: string;
+  /** Crops the photo's class belongs to; the app only ranks the diagnoses of the scout's crop. */
+  crops?: string[];
+}
+
+export interface CropScore {
+  crop: string;
+  total: number;
+  accuracy: number;
+  top3Accuracy: number;
 }
 
 export interface ClassScore {
@@ -94,6 +103,30 @@ export function evaluate(model: SoftmaxModel, photos: TestPhoto[], maxMistakes: 
     perSource: [...bySource].map(([name, s]) => ({ source: name, total: s.total, accuracy: share(s.correct, s.total) })),
     mistakes: mistakes.sort((a, b) => b.confidence - a.confidence).slice(0, maxMistakes),
   };
+}
+
+/**
+ * Accuracy as the scout gets it: recognition ranks only the diagnoses of the observation's crop, so a photo is
+ * scored once per crop of its class against that crop's diagnoses alone.
+ */
+export function evaluateWithinCrops(model: SoftmaxModel, photos: TestPhoto[], codesByCrop: Map<string, Set<string>>): CropScore[] {
+  const tally = new Map<string, { total: number; correct: number; inTop3: number }>();
+  photos.forEach((photo) => {
+    const top = ranked(model, photo.vector);
+    (photo.crops ?? []).forEach((crop) => {
+      const allowed = codesByCrop.get(crop);
+      if (!allowed) return;
+      const withinCrop = top.filter(([code]) => allowed.has(code));
+      const score = tally.get(crop) ?? { total: 0, correct: 0, inTop3: 0 };
+      tally.set(crop, score);
+      score.total += 1;
+      if (withinCrop[0]?.[0] === photo.label) score.correct += 1;
+      if (withinCrop.slice(0, 3).some(([code]) => code === photo.label)) score.inTop3 += 1;
+    });
+  });
+  return [...tally].sort(([a], [b]) => a.localeCompare(b)).map(([crop, s]) => ({
+    crop, total: s.total, accuracy: share(s.correct, s.total), top3Accuracy: share(s.inTop3, s.total),
+  }));
 }
 
 /** Plain accuracy, cheap enough to track every few epochs. */
